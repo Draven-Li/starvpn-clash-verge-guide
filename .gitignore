@@ -1,0 +1,7 @@
+# 防止误提交包含真实密钥或个人订阅的本地文件
+*.conf
+*.local.js
+*.local.yaml
+*.local.yml
+.DS_Store
+Thumbs.db

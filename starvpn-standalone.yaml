@@ -1,0 +1,59 @@
+# Clash Verge Rev (Mihomo) 独立本地配置模板（无需其他订阅）
+# 使用方式：Clash Verge Rev -> 「订阅」-> 新建「本地」配置 -> 粘贴并替换占位符后保存
+
+mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+proxies:
+  - name: StarVPN-US
+    type: wireguard
+    # 若默认域名 wg.starzone.io 直连不稳定，可替换为官方客户端连上的接入点 IP
+    server: wg.starzone.io
+    port: 1276
+    # 填 .conf 中 [Interface] Address 的 IPv4 部分（去掉 /32，不要填 IPv6）
+    ip: 10.x.x.x
+    private-key: "<YOUR_PRIVATE_KEY>"
+    public-key: "<YOUR_PUBLIC_KEY>"
+    # 如果原 .conf 中有 PresharedKey，取消下面这行注释并填入
+    # pre-shared-key: "<YOUR_PRESHARED_KEY>"
+    udp: true
+    mtu: 1280
+    persistent-keepalive: 25
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    allowed-ips:
+      - 0.0.0.0/0
+
+proxy-groups:
+  - name: StarVPN
+    type: select
+    proxies:
+      - StarVPN-US
+      - DIRECT
+
+rules:
+  # 局域网与国内 IP 直连（如需全局走 StarVPN，可删掉下方 GEOIP,CN 这一行）
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,StarVPN
